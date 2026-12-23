@@ -93,11 +93,21 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .ph img{border-radius:3px}
 .two{grid-template-columns:1fr 1fr;gap:8px}
 .two img{height:100%;aspect-ratio:3/4;object-fit:cover}
+.ph p{grid-column:1/-1;padding:18px 10px 58px;text-align:center;font-size:21px;line-height:1.6;text-wrap:balance}
 .film{margin:0 16px;overflow:hidden;border-radius:3px}
 .bye-now{margin-top:90px;padding-top:72px;overflow:hidden;text-align:center;background:#f9dfe9}
 .bye-now h2{font-size:clamp(40px,12vw,64px);line-height:1.02;letter-spacing:-.03em;color:#d2417b;transform:rotate(-2deg)}
 .hold{position:relative;width:min(108vw,560px);margin:-10px 0 -14px 50%;translate:-50% 0}
-#last{display:block;width:100%;transform-origin:50% 100%;animation:offer 2.6s ease-in-out infinite alternate}
+.ask-pet{margin-top:14px;font-size:24px;font-weight:700;color:#4a3550}
+#sakuya{position:relative;transform-origin:50% 100%;animation:offer 2.6s ease-in-out infinite alternate;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#sakuya.pet{animation:none;transform:rotate(calc(var(--r,0)*1deg)) scale(1.012,.975);transition:transform .12s}
+#head{position:absolute;left:31%;top:4%;width:43%;height:38%;border-radius:48% 48% 42% 42%;touch-action:none;cursor:none;-webkit-tap-highlight-color:transparent}
+#hand{position:absolute;left:53%;top:17%;width:21%;margin:-13% 0 0 -9%;pointer-events:none;overflow:visible;filter:drop-shadow(0 5px 5px rgba(80,30,50,.22));animation:bok 1.3s ease-in-out infinite alternate}
+#sakuya.pet #hand,#hand.used{animation:none}
+@keyframes bok{from{transform:translateX(-34%) rotate(-9deg)}to{transform:translateX(34%) rotate(9deg)}}
+.bb{position:absolute;z-index:3;pointer-events:none;font-size:26px;font-weight:700;color:#d2417b;white-space:nowrap;-webkit-text-stroke:5px #fff;paint-order:stroke fill;animation:bb 1s ease-out forwards}
+.bb svg{display:block;width:24px;fill:#f0568a;stroke:#fff;stroke-width:2.500}
+@keyframes bb{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}25%{transform:translate(-50%,-90%) scale(1.15)}to{opacity:0;transform:translate(calc(-50% + var(--x)),-330%) scale(1) rotate(var(--t))}}
 .motion .hold{transform:translateY(70%);transition:transform 1.3s cubic-bezier(.2,1.25,.35,1)}
 .motion .hold.on{transform:none}
 .motion .film video{will-change:transform;transform:scale(var(--s,1))}
@@ -136,7 +146,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 <div id="blog">
 <header class="top">NAYOUNG.LOG</header>
 <article class="post">
-<div class="head"><h1 id="title" tabindex="-1" style="outline:0">나영아, 생일 축하해</h1><p>나현 · 2026. 12. 23.</p></div>
+<div class="head"><h1 id="title" tabindex="-1" style="outline:0">나영아, 생일 축하한다</h1><p>나현 · 2026. 12. 23.</p></div>
 
 <div class="ph"><img src="photos/05.jpg" width="1170" height="1532" alt="노을 아래 나란히 앉은 두 친구"></div>
 
@@ -167,23 +177,18 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
   <p>생일 축하했고, 남은 연말만큼은 걱정 없이 행복하게 지내자~</p>
 </div>
 
+<div class="ph"><img src="photos/22.jpg" width="1169" height="1510" alt="높이 쌓인 회전초밥 접시" loading="lazy"><p>아 우리 스시 먹으러 가야하는데...</p></div>
+<div class="ph"><img src="photos/03.jpg" width="1169" height="1537" alt="포스터 앞의 두 사람" loading="lazy"><p>은석이가 찍어준 사진임...기억나니??</p></div>
+<div class="ph"><img src="photos/04.jpg" width="1170" height="1539" alt="머리띠를 하고 브이를 한 친구" loading="lazy"><p>적자 80만원인데 횡령해준 그녀,,,,</p></div>
 <div class="ph"><img src="photos/12.jpg" width="1170" height="1610" alt="마스크를 쓰고 브이를 한 두 사람" loading="lazy"></div>
-
-<div class="ph two"><img src="photos/11.jpg" width="1170" height="1539" alt="아이스링크에서" loading="lazy"><img src="photos/14.jpg" width="1170" height="1547" alt="거울 앞에서 찍은 사진" loading="lazy"></div>
-
-<div class="ph"><img src="photos/10.jpg" width="1169" height="1529" alt="거울 앞에서 포즈를 취한 두 사람" loading="lazy"></div>
-
+<div class="ph two"><img src="photos/11.jpg" width="1170" height="1539" alt="아이스링크에서" loading="lazy"><img src="photos/14.jpg" width="1170" height="1547" alt="거울 앞에서 찍은 사진" loading="lazy"><p>수능끝나고 스케이트 타러 감 딱 이맘때쯤임 ..<br>그땐 몰랐지 우리가 재수를 할 줄..<br>재수율 100% 모임</p></div>
 <div class="film"><video src="video/nayeong.mp4" poster="video/poster.jpg" width="1280" height="720" muted loop playsinline preload="auto" aria-label="찜질방에서 운동하는 두 사람"></video></div>
-
 <div class="ph"><img src="photos/20.jpg" width="1169" height="640" alt="찜질방 옷을 맞춰 입은 두 사람" loading="lazy"></div>
-<div class="ph"><img src="photos/19.jpg" width="1170" height="911" alt="찜질방에서 엄지를 든 두 사람" loading="lazy"></div>
-
-<div class="ph"><img src="photos/22.jpg" width="1169" height="1510" alt="높이 쌓인 회전초밥 접시" loading="lazy"></div>
+<div class="ph"><img src="photos/19.jpg" width="1170" height="911" alt="찜질방에서 엄지를 든 두 사람" loading="lazy"><p>우리 찜질방 메이트잖아...</p></div>
+<div class="ph"><img src="photos/10.jpg" width="1169" height="1529" alt="거울 앞에서 포즈를 취한 두 사람" loading="lazy"></div>
 <div class="ph"><img src="photos/01.jpg" width="1170" height="1530" alt="네컷사진" loading="lazy"></div>
-<div class="ph"><img src="photos/03.jpg" width="1169" height="1537" alt="포스터 앞의 두 사람" loading="lazy"></div>
 <div class="ph"><img src="photos/07.jpg" width="1169" height="1527" alt="함께 찍은 셀카" loading="lazy"></div>
 <div class="ph"><img src="photos/13.jpg" width="1169" height="1701" alt="캠코더 화면 속 두 사람" loading="lazy"></div>
-<div class="ph"><img src="photos/04.jpg" width="1170" height="1539" alt="머리띠를 하고 브이를 한 친구" loading="lazy"></div>
 <div class="ph"><img src="photos/08.jpg" width="1170" height="1544" alt="휴대폰 화면 속 두 사람" loading="lazy"></div>
 <div class="ph"><img src="photos/02.jpg" width="1170" height="1516" alt="유리에 비친 두 사람" loading="lazy"></div>
 <div class="ph"><img src="photos/15.jpg" width="1170" height="1721" alt="세 친구의 네컷사진" loading="lazy"></div>
@@ -191,7 +196,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 </article>
 <section class="bye-now">
   <h2>나영 누나<br>생일 축하해요</h2>
-  <div class="hold"><i class="cr l"></i><button id="last" aria-label="꽃잎 뿌리기"><img src="photos/last.webp" width="856" height="1070" alt="생크림을 묻힌 채 생일 케이크를 들고 있는 모습"></button></div>
+  <p class="ask-pet">사쿠야를 쓰다듬어주세요</p>
+  <div class="hold"><i class="cr l"></i><div id="sakuya"><img src="photos/last.webp" width="856" height="1070" alt="생크림을 묻힌 채 생일 케이크를 들고 있는 사쿠야" draggable="false">
+    <button id="head" aria-label="사쿠야 쓰다듬기"></button>
+    <svg id="hand" viewBox="0 0 120 120" aria-hidden="true"><g fill="#ffe2cf" stroke="#5e3044" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M92 6c10 18 14 34 9 50-3 11-8 18-15 24l-3 21c-1 10-15 10-16 0l-1-9-3 14c-2 10-16 9-16-1l1-14-7 12c-5 9-18 3-15-7l6-18-9 9c-7 7-17-2-12-10l24-39-12 2c-10 1-13-12-4-15l26-9 14-22z"/><path d="M34 76l7-13M47 90l5-20M66 91l1-19" fill="none"/></g></svg>
+  </div></div>
 </section>
 </div>
 
@@ -199,34 +208,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 const $=id=>document.getElementById(id),root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// 생일 축하 노래: 오르골 소리로 브라우저에서 연주 [음, 박자]
-const TUNE=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,1],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
-// 마디별 반주 (첫 마디는 한 박 뒤에 시작)
-const CH=[[48,64,67],[43,62,65],[43,62,65],[48,64,67],[48,64,67],[41,60,65],[43,60,65],[48,64,67]];
-const BEAT=.62;let ac,out,timer,on=false;
-const hz=m=>440*2**((m-69)/12);
-function ping(m,t,v,len){
-  [[1,1],[2,.35],[4,.12]].forEach(([k,a])=>{
-    const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hz(m)*k;
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len/k**.5);
-    o.connect(g).connect(out);o.start(t);o.stop(t+len+.05);
-  });
-}
-function round(t){
-  let b=0;TUNE.forEach(([m,d])=>{ping(m+12,t+b*BEAT,.34,1.7);b+=d});
-  CH.forEach((c,i)=>c.forEach((m,j)=>ping(m,t+(1+i*3+j)*BEAT,j?.09:.2,1.6)));
-  timer=setTimeout(()=>round(t+27*BEAT),(t+26*BEAT-ac.currentTime)*1000);
-}
+// 생일 축하 노래
+const song=new Audio('audio/birthday.mp3');song.loop=true;song.preload='auto';song.volume=1;let on=false;
+function label(v){on=v;$('music').textContent=v?'노래 끄기':'노래 켜기';$('music').setAttribute('aria-pressed',v)}
 function music(v){
-  if(v===on)return;on=v;clearTimeout(timer);
-  if(v){
-    ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
-    out=ac.createGain();out.gain.value=1.1;
-    const cp=ac.createDynamicsCompressor(),d=ac.createDelay(),f=ac.createGain();d.delayTime.value=.27;f.gain.value=.26;
-    out.connect(cp);out.connect(d);d.connect(f).connect(d);d.connect(cp);cp.connect(ac.destination);
-    out.stop=()=>cp.disconnect();round(ac.currentTime+.1);
-  }else out.stop();
-  $('music').textContent=v?'노래 끄기':'노래 켜기';$('music').setAttribute('aria-pressed',v);
+  label(v);
+  if(v){const q=song.play();if(q)q.catch(()=>label(false))}else song.pause();
 }
 $('music').onclick=()=>music(!on);
 
@@ -277,7 +264,29 @@ function openLetter(){
 }
 document.querySelectorAll('.open').forEach(b=>b.onclick=openLetter);
 $('env').onclick=openLetter;
-$('last').onclick=()=>petals();
+
+// 사쿠야 쓰담쓰담: 머리 위에서 문지르면 복복
+{
+  const box=$('sakuya'),head=$('head'),hand=$('hand');let px=0,py=0,run=0,n=0,rest;
+  const pop=(x,y)=>{
+    const e=document.createElement('span');e.className='bb';e.style.cssText=`left:${x}%;top:${y}%;--x:${Math.random()*90-45}px;--t:${Math.random()*50-25}deg`;
+    if(++n%2)e.textContent=n%7===0?'쓰담쓰담':'복복';else e.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21C4.500 15.500 2 12 2 8.500A5 5 0 0 1 12 6a5 5 0 0 1 10 2.500c0 3.500-2.500 7-10 12.500z"/></svg>';
+    box.append(e);setTimeout(()=>e.remove(),1000);if(navigator.vibrate)navigator.vibrate(12);if(n%30===0)petals();
+  };
+  const calmDown=()=>{clearTimeout(rest);rest=setTimeout(()=>box.classList.remove('pet'),350)};
+  const at=e=>{const b=box.getBoundingClientRect();return[(e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*100]};
+  const move=e=>{
+    const[x,y]=at(e),dx=x-px,d=Math.hypot(dx,y-py);px=x;py=y;hand.classList.add('used');
+    const cx=Math.min(74,Math.max(31,x)),cy=Math.min(42,Math.max(5,y));
+    hand.style.left=cx+'%';hand.style.top=cy+'%';hand.style.transform=`rotate(${Math.max(-16,Math.min(16,dx*5))}deg)`;
+    if(d>30)return;
+    box.classList.add('pet');box.style.setProperty('--r',Math.max(-2.2,Math.min(2.2,dx*.9)));calmDown();
+    run+=d;if(run>13){run=0;pop(cx,cy-3)}
+  };
+  head.addEventListener('pointerdown',e=>{[px,py]=at(e);try{head.setPointerCapture(e.pointerId)}catch(_){}move(e);pop(px,py-3)});
+  head.addEventListener('pointermove',move);
+  head.addEventListener('click',e=>{if(!e.detail){box.classList.add('pet');calmDown();pop(52,15)}});
+}
 
 // 블로그 스크롤 연출
 const vid=document.querySelector('video');
