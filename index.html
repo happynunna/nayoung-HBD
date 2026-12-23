@@ -75,6 +75,7 @@
   <div class="brand">NAYOUNG.LOG</div>
   <h1>나영아, 생일 축하해 🎂</h1>
   <p class="sub">촛불을 눌러 불을 꺼 보세요</p>
+  <button id="musicBtn" style="margin:0 0 22px">🎵 생일 노래 켜기</button>
 
   <section class="panel" id="wishPanel">
     <p class="wish-title">MAKE A WISH</p>
@@ -136,6 +137,56 @@
 
   // 사진 목록 (photos/ 폴더의 파일 순서대로)
   const PHOTOS = Array.from({ length: 23 }, (_, i) => `photos/${String(i + 1).padStart(2, '0')}.jpg`);
+
+  // 직접 만든 생일 멜로디 (음원 없이 브라우저에서 합성)
+  const NOTE_HZ = { G3:196, A3:220, B3:246.94, C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99 };
+  const TUNE = [
+    ['G4',.5],['G4',.5],['A4',1],['G4',1],['C5',1],['B4',2],
+    ['G4',.5],['G4',.5],['A4',1],['G4',1],['D5',1],['C5',2],
+    ['G4',.5],['G4',.5],['G5',1],['E5',1],['C5',1],['B4',1],['A4',1],
+    ['F5',.5],['F5',.5],['E5',1],['C5',1],['D5',1],['C5',2]
+  ];
+  const BEAT = 0.45; // 초 단위 한 박
+  const musicBtn = document.getElementById('musicBtn');
+  let audioCtx = null, loopTimer = null;
+
+  function playTuneOnce() {
+    const t0 = audioCtx.currentTime + 0.05;
+    let t = t0;
+    TUNE.forEach(([name, beats]) => {
+      const dur = beats * BEAT;
+      const hz = NOTE_HZ[name];
+      [hz, hz * 2].forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = i === 0 ? 'triangle' : 'sine';
+        osc.frequency.value = f;
+        const peak = i === 0 ? 0.5 : 0.18;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(peak, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.95);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+      });
+      t += dur;
+    });
+    return t - t0; // 한 바퀴 길이
+  }
+
+  musicBtn.addEventListener('click', () => {
+    if (loopTimer) {
+      clearInterval(loopTimer);
+      loopTimer = null;
+      musicBtn.textContent = '🎵 생일 노래 켜기';
+      return;
+    }
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume();
+    const loopMs = playTuneOnce() * 1000;
+    loopTimer = setInterval(playTuneOnce, loopMs);
+    musicBtn.textContent = '🔇 노래 끄기';
+  });
 
   const flames = [...document.querySelectorAll('.flame')];
   const wishMsg = document.getElementById('wishMsg');
