@@ -84,9 +84,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .env.open .e4{transform:scaleY(-1);z-index:1}
 .env.open .e5{opacity:0}
 .env.open .e2{transform:translateY(-58%)}
-.win{width:min(330px,86vw);background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;animation:pop .45s 1.75s cubic-bezier(.2,1.7,.4,1) both}
+.win{width:min(330px,86vw);background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;animation:pop .45s 1s cubic-bezier(.2,1.7,.4,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.5)}}
 .win.gone{animation:none;opacity:0;transform:scale(.7);transition:.2s;pointer-events:none}
+.win.sure{animation:none}
 .win.no{animation:no .35s}
 @keyframes no{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 .bar{display:flex;justify-content:space-between;align-items:center;padding:7px 10px 7px 14px;color:#fff;background:#d2313c;border-bottom:3px solid var(--ink);font-size:18px;font-weight:700}
@@ -256,9 +257,9 @@ function puff(){
   $('gate').style.setProperty('--lit',n/fl.length);
   if(n||done)return;
   done=true;micOff();$('gate').classList.add('dark-off');flurry();
-  setTimeout(()=>$('gate').classList.add('mailed'),calm?0:900);
+  setTimeout(()=>{$('gate').classList.add('mailed');setTimeout(()=>$('ask').classList.add('sure'),1800)},calm?0:900);
 }
-$('cake').onclick=puff;
+$('gate').addEventListener('click',e=>{if(!done&&!e.target.closest('#mic'))puff()});
 function micOff(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(mc)mc.close();mc=null}
 $('mic').onclick=async()=>{
   $('mic').style.display='none';$('hint').textContent='마이크를 켜는 중이야';
@@ -303,7 +304,8 @@ function openLetter(){
   },calm?0:1500);
 }
 document.querySelectorAll('.open').forEach(b=>b.onclick=openLetter);
-$('env').onclick=openLetter;
+// 봉투를 눌러도 바로 열리지 않고 알림창에서 고르게 함
+$('env').onclick=()=>{if(opened)return;const w=$('ask');w.classList.add('sure');w.classList.remove('no');void w.offsetWidth;w.classList.add('no')};
 
 // 사쿠야 쓰담쓰담: 머리 위에서 문지르면 복복
 {
