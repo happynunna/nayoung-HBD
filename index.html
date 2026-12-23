@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#f9dfe9">
 <title>나영아, 생일 축하해</title>
 <style>
+@font-face{font-family:Scene;src:url(fonts/scene.woff2) format("woff2");font-weight:700}
 @font-face{font-family:Gaegu;src:url(fonts/gaegu.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Gaegu;src:url(fonts/gaegu-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--bg:#fffdfa;--ink:#3b3431;--soft:#857870;--line:#ece4dc;--accent:#b9532f}
@@ -37,14 +38,24 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 #gate.bye{opacity:0;pointer-events:none}
 .js.locked{overflow:hidden}.js.locked #blog,.js.locked #music{display:none}
 
-dialog{margin:auto;width:min(340px,86vw);padding:34px 24px 24px;border:0;border-radius:20px;background:#fff;color:var(--ink);text-align:center;box-shadow:0 24px 70px rgba(70,40,25,.28)}
-dialog::backdrop{background:rgba(90,60,45,.1)}
-dialog[open]{animation:up .5s cubic-bezier(.2,.9,.3,1)}
-@keyframes up{from{opacity:0;transform:translateY(20px)}}
-dialog p{font-size:25px;font-weight:700;letter-spacing:-.03em}
-dialog div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
-dialog button{padding:13px;border-radius:12px;font-size:21px;font-weight:700;background:#f4ebe2}
-dialog button:last-child{background:var(--ink);color:#fff}
+/* 편지 열기: 노을 장면 위에 자막 */
+dialog{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#1a1210;color:#fff;font-family:Scene,"Apple SD Gothic Neo",serif;text-align:center}
+dialog::backdrop{background:none}
+dialog[open]{animation:dim 1.4s ease both}
+@keyframes dim{from{opacity:0}}
+dialog img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:56% 30%;filter:sepia(.25) saturate(.85) brightness(.72);animation:push 14s ease-out both}
+@keyframes push{from{transform:scale(1.14)}}
+@media(max-aspect-ratio:3/4){dialog img{inset:9vh 0 auto;height:auto;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}}
+dialog::before,dialog::after{content:"";position:absolute;z-index:2;left:0;right:0;height:9vh;background:#000;animation:bar 1.2s .5s cubic-bezier(.3,.7,.2,1) both}
+dialog::before{top:0}dialog::after{bottom:0}
+@keyframes bar{from{height:0}}
+.cap{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:120px 24px calc(9vh + 44px);background:linear-gradient(transparent,rgba(20,10,6,.78) 55%)}
+.cap p{font-size:clamp(23px,6.4vw,34px);font-weight:700;letter-spacing:-.035em;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.cap p i{font-style:normal;animation:dim .5s calc(1.5s + var(--i)*.09s) both}
+.cap div{display:flex;justify-content:center;gap:12px;margin-top:34px;animation:dim 1s 3.1s both}
+.cap button{width:132px;padding:14px;border:1px solid rgba(255,255,255,.6);border-radius:99px;font-size:17px;background:rgba(20,10,6,.28);transition:background .25s,color .25s}
+.cap button:hover,.cap button:active{background:#fff;color:#2b1d18}
+.cap button:focus-visible{outline-color:#ffd9a8}
 
 /* 블로그 글 */
 .top{display:flex;align-items:center;height:60px;max-width:720px;margin:0 auto;padding:0 22px;font-size:19px;font-weight:700;letter-spacing:.02em}
@@ -57,6 +68,9 @@ dialog button:last-child{background:var(--ink);color:#fff}
 .say p{max-width:23em;margin:0 auto;text-wrap:balance}
 .say p+p{margin-top:1.5em}
 .say i{font-style:normal;opacity:var(--o,1)}
+.all{padding-top:0}
+.all p{max-width:26em;text-wrap:pretty}
+.fin{margin:12px 0 56px}
 .ph{padding:0 16px;display:grid;gap:12px}
 .ph+.ph,.ph+.film,.film+.ph{margin-top:12px}
 .ph img{border-radius:3px}
@@ -91,9 +105,10 @@ dialog button:last-child{background:var(--ink);color:#fff}
   <div class="give"><i class="cr l"></i><button id="cake" aria-label="촛불 하나 끄기"><img src="photos/cake.webp" width="1100" height="1375" alt="생크림을 얼굴에 묻힌 채 생일 케이크를 들고 웃는 모습"><svg class="fl" style="left:48.6%;top:48.1%;animation-delay:-.1s" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0c13 16 11 34 0 35C1 34-1 15 12 0z" fill="#ff9d2e"/><path d="M12 14c7 9 6 19 0 19-6 0-7-10 0-19z" fill="#fff2a8"/></svg><svg class="fl" style="left:54.9%;top:47.6%;animation-delay:-.4s" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0c13 16 11 34 0 35C1 34-1 15 12 0z" fill="#ff9d2e"/><path d="M12 14c7 9 6 19 0 19-6 0-7-10 0-19z" fill="#fff2a8"/></svg></button><i class="cr r"></i></div>
 </section>
 
-<dialog id="ask" aria-labelledby="q">
-  <p id="q">편지를 열어보시겠습니까?</p>
-  <div><button class="open">yes</button><button class="open">네</button></div>
+<dialog id="ask" aria-label="편지를 열어보시겠습니까?">
+  <img src="photos/05.jpg" width="1170" height="1532" alt="">
+  <div class="cap"><p aria-label="편지를 열어보시겠습니까?"><i style="--i:0">편</i><i style="--i:1">지</i><i style="--i:2">를</i> <i style="--i:4">열</i><i style="--i:5">어</i><i style="--i:6">보</i><i style="--i:7">시</i><i style="--i:8">겠</i><i style="--i:9">습</i><i style="--i:10">니</i><i style="--i:11">까</i><i style="--i:12">?</i></p>
+  <div><button class="open">yes</button><button class="open">네</button></div></div>
 </dialog>
 
 <button id="music" aria-pressed="false">노래 켜기</button>
@@ -124,14 +139,16 @@ dialog button:last-child{background:var(--ink);color:#fff}
   <p>이화여고 다닐 때 학교 끝나고 같이 서대문역까지 걸어가던 게 엊그제 같은데 말이야.</p>
 </div>
 
+<div class="say all">
+  <p>너 덕분에 나는 항상 동기부여도 많이 받고, 힘든 일들도 잘 극복할 수 있었던 것 같아. 앞으로 대학을 졸업하고, 취업을 하고, 사회생활을 하고, 각자의 가정을 이루는 날도 올 텐데 그때마다 힘든 일이 있으면 함께 극복하고 성장해 나가자~</p>
+  <p>너가 요즘 취업 걱정을 많이 하는 것 같은데(이건 엽서에도 씀), 항상 말했다시피 너처럼 열심히 하고 꾸준하게 노력하는 친구는 분명히 잘 될 거야. 비록 이런 말이 큰 위로가 되지 않을 수도 있겠지만, 고등학교 때부터 옆에서 봐 온 나는 정말 그렇게 생각해. 그러니까 너도 너 스스로를 믿고 지금처럼 하다 보면 분명 너가 원하는 곳에서 하고 싶은 일을 하는 날이 올 거야. 취업하면 오마카세 사라.</p>
+  <p>재수할 때나 지금이나 힘든 시기를 함께 보내고 있지만, 이 시기가 지나고 나면 너의 앞날에는 부디 좋은 일과 행복한 순간들만 가득했으면 좋겠다.</p>
+  <p>생일 축하했고, 남은 연말만큼은 걱정 없이 행복하게 지내자~</p>
+</div>
+
 <div class="ph"><img src="photos/12.jpg" width="1170" height="1610" alt="마스크를 쓰고 브이를 한 두 사람" loading="lazy"></div>
 
 <div class="ph two"><img src="photos/11.jpg" width="1170" height="1539" alt="아이스링크에서" loading="lazy"><img src="photos/14.jpg" width="1170" height="1547" alt="거울 앞에서 찍은 사진" loading="lazy"></div>
-
-<div class="say">
-  <p>너 덕분에 나는 항상 동기부여도 많이 받고, 힘든 일들도 잘 극복할 수 있었던 것 같아.</p>
-  <p>앞으로 대학을 졸업하고, 취업을 하고, 사회생활을 하고, 각자의 가정을 이루는 날도 올 텐데 그때마다 힘든 일이 있으면 함께 극복하고 성장해 나가자~</p>
-</div>
 
 <div class="ph"><img src="photos/10.jpg" width="1169" height="1529" alt="거울 앞에서 포즈를 취한 두 사람" loading="lazy"></div>
 
@@ -139,29 +156,14 @@ dialog button:last-child{background:var(--ink);color:#fff}
 
 <div class="ph"><img src="photos/20.jpg" width="1169" height="640" alt="찜질방 옷을 맞춰 입은 두 사람" loading="lazy"><img src="photos/19.jpg" width="1170" height="911" alt="찜질방에서 엄지를 든 두 사람" loading="lazy"><img src="photos/23.jpg" width="1170" height="1524" alt="냉면과 돈가스, 식혜" loading="lazy"></div>
 
-<div class="say">
-  <p>너가 요즘 취업 걱정을 많이 하는 것 같은데(이건 엽서에도 씀), 항상 말했다시피 너처럼 열심히 하고 꾸준하게 노력하는 친구는 분명히 잘 될 거야.</p>
-  <p>비록 이런 말이 큰 위로가 되지 않을 수도 있겠지만, 고등학교 때부터 옆에서 봐 온 나는 정말 그렇게 생각해.</p>
-</div>
-
 <div class="ph"><img src="photos/21.jpg" width="1169" height="630" alt="안경을 쓰고 옆을 보는 친구" loading="lazy"></div>
-
-<div class="say">
-  <p>그러니까 너도 너 스스로를 믿고 지금처럼 하다 보면 분명 너가 원하는 곳에서 하고 싶은 일을 하는 날이 올 거야.</p>
-  <p>취업하면 오마카세 사라.</p>
-</div>
 
 <div class="ph"><img src="photos/22.jpg" width="1169" height="1510" alt="높이 쌓인 회전초밥 접시" loading="lazy"></div>
 </article>
 <section id="reelbox"><div class="pin"><div class="reel" tabindex="0" aria-label="옆으로 넘어가는 사진"><img src="photos/01.jpg" width="1170" height="1530" alt="네컷사진"><img src="photos/03.jpg" width="1169" height="1537" alt="포스터 앞의 두 사람"><img src="photos/07.jpg" width="1169" height="1527" alt="함께 찍은 셀카"><img src="photos/13.jpg" width="1169" height="1701" alt="캠코더 화면 속 두 사람"><img src="photos/04.jpg" width="1170" height="1539" alt="머리띠를 하고 브이를 한 친구"><img src="photos/08.jpg" width="1170" height="1544" alt="휴대폰 화면 속 두 사람"><img src="photos/02.jpg" width="1170" height="1516" alt="유리에 비친 두 사람"><img src="photos/15.jpg" width="1170" height="1721" alt="세 친구의 네컷사진"><img src="photos/09.jpg" width="1170" height="874" alt="강의실에서 찍은 단체 사진"></div></div></section>
 <article class="post">
-<div class="say">
-  <p>재수할 때나 지금이나 힘든 시기를 함께 보내고 있지만, 이 시기가 지나고 나면 너의 앞날에는 부디 좋은 일과 행복한 순간들만 가득했으면 좋겠다.</p>
-</div>
 <div class="ph"><img src="photos/06.jpg" width="1170" height="2042" alt="빌딩을 배경으로 찍은 세 장의 셀카" loading="lazy"></div>
-<div class="say">
-  <p>생일 축하했고, 남은 연말만큼은 걱정 없이 행복하게 지내자~</p>
-</div>
+<div class="ph fin"><img src="photos/last.jpg" width="856" height="1070" alt="생크림을 묻힌 채 생일 케이크를 들고 있는 모습" loading="lazy"></div>
 <div class="end"><button id="like" aria-pressed="false" aria-label="좋아요"><svg viewBox="0 0 24 24"><path d="M12 20.500C5 15.600 2.800 12.400 2.800 8.900A4.800 4.800 0 0 1 12 6.900a4.800 4.800 0 0 1 9.200 2c0 3.500-2.200 6.700-9.200 11.600z"/></svg></button></div>
 </article>
 </div>
@@ -209,7 +211,7 @@ function puff(){
   $('gate').style.setProperty('--lit',n/fl.length);
   if(n||done)return;
   done=true;micOff();$('gate').classList.add('dark-off');petals();
-  setTimeout(()=>$('ask').showModal?$('ask').showModal():$('ask').setAttribute('open',''),calm?0:1700);
+  setTimeout(()=>$('ask').showModal?($('ask').showModal(),document.activeElement.blur()):$('ask').setAttribute('open',''),calm?0:1700);
 }
 $('cake').onclick=puff;
 function micOff(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(mc)mc.close();mc=null}
@@ -245,7 +247,7 @@ function start(){
   if(calm||!('IntersectionObserver' in window)){vid.controls=true;return}
   root.classList.add('motion');
   const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-  const says=[...document.querySelectorAll('.say p')].map(p=>{
+  const says=[...document.querySelectorAll('.say:not(.all) p')].map(p=>{
     const w=p.textContent.split(' ');p.textContent='';
     return [p,w.map((x,i)=>{const e=document.createElement('i');e.textContent=x;if(i)p.append(' ');p.append(e);return e})];
   });
