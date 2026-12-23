@@ -31,22 +31,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opac
 
 .say{padding:76px 30px;font-size:17px;line-height:2.05;letter-spacing:-.015em}
 .say p+p{margin-top:1.4em}
-.scene{padding:64px 30px 26px;font-size:32px;line-height:1.4;font-weight:700;letter-spacing:-.04em}
-.scene+.say{padding-top:0}
 
-/* 자막 얹은 장면 */
 .shot{position:relative;overflow:hidden}
-.shot::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(43,28,22,.72))}
-.shot figcaption{position:absolute;z-index:1;left:24px;right:24px;bottom:26px;text-align:center;color:#fff;font-size:20px;line-height:1.55;font-weight:700;letter-spacing:-.03em;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 0}
 .pair img{height:100%;aspect-ratio:3/4;object-fit:cover}
-.print{width:78%;margin:0 auto;padding:12px 12px 0;background:#fffaf2;box-shadow:0 14px 34px rgba(80,45,25,.2);transform:rotate(-2deg)}
+.print{width:78%;margin:0 auto;padding:12px 12px 44px;background:#fffaf2;box-shadow:0 14px 34px rgba(80,45,25,.2);transform:rotate(-2deg)}
 .print.r{transform:rotate(2.2deg)}
-.print figcaption{font:26px/1.25 Pen,cursive;text-align:center;padding:12px 4px 16px}
 
 .dark{background:var(--dusk);color:#f8eadb}
-.reel{display:flex;gap:10px;overflow-x:auto;padding:4px 30px 70px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel{display:flex;gap:10px;overflow-x:auto;padding:56px 30px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
 .reel img{flex:none;width:auto;height:min(108vw,560px);scroll-snap-align:center}
 
@@ -92,22 +86,21 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opac
   <p>나영아 생일 축하해~ 어떠하니 너의 생일 선물이란다. 사실 너 오기 전에 다 만들려고 했는데,,, 쩝 너가 생각보다 일찍 와서 너 옆에서 만드는 중임 ㅎㅎ..</p>
 </section>
 
-<figure class="shot"><img src="photos/17.jpg" alt="벚꽃나무 아래 교복을 입은 두 사람"><figcaption class="in">엊그제 같은데 말이야</figcaption></figure>
+<figure class="shot"><img src="photos/17.jpg" alt="벚꽃나무 아래 교복을 입은 두 사람"></figure>
 <div class="pair"><img loading="lazy" src="photos/18.jpg" alt="학교 거울 앞에서 찍은 사진"><img loading="lazy" src="photos/16.jpg" alt="졸업식 날 세 친구"></div>
 <section class="say in">
   <p>아무튼 나영아, 돌이켜 보면 내 10대 후반과 20대 초반은 너와 함께한 기억이 대부분이더구나. 같이 고등학교를 다니고, 재수를 하고, 대학교에 가고, 어느덧 우리 둘 다 4학년이 되어 졸업을 앞두고 있구나... 이화여고 다닐 때 학교 끝나고 같이 서대문역까지 걸어가던 게 엊그제 같은데 말이야.</p>
 </section>
 
-<figure class="print in"><img loading="lazy" src="photos/12.jpg" alt="마스크를 쓰고 브이를 한 두 사람"><figcaption>너와 함께한 기억이 대부분</figcaption></figure>
+<figure class="print in"><img loading="lazy" src="photos/12.jpg" alt="마스크를 쓰고 브이를 한 두 사람"></figure>
 <div style="height:44px"></div>
 <div class="pair"><img loading="lazy" src="photos/11.jpg" alt="아이스링크에서"><img loading="lazy" src="photos/14.jpg" alt="거울 앞에서 찍은 사진"></div>
-<figure class="shot"><img loading="lazy" src="photos/10.jpg" alt="거울 앞에서 포즈를 취한 두 사람"><figcaption class="in">함께 극복하고<br>성장해 나가자~</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="photos/10.jpg" alt="거울 앞에서 포즈를 취한 두 사람"></figure>
 <section class="say in">
   <p>너 덕분에 나는 항상 동기부여도 많이 받고, 힘든 일들도 잘 극복할 수 있었던 것 같아. 앞으로 대학을 졸업하고, 취업을 하고, 사회생활을 하고, 각자의 가정을 이루는 날도 올 텐데 그때마다 힘든 일이 있으면 함께 극복하고 성장해 나가자~</p>
 </section>
 
 <section class="dark">
-  <h2 class="scene in">일주일치 운동 완</h2>
   <video src="video/nayeong.mp4" poster="video/poster.jpg" controls playsinline preload="metadata"></video>
   <img loading="lazy" src="photos/20.jpg" alt="찜질방 옷을 맞춰 입은 두 사람"><img loading="lazy" src="photos/19.jpg" alt="찜질방에서 엄지를 든 두 사람">
   <img loading="lazy" src="photos/23.jpg" alt="냉면과 돈가스, 식혜">
@@ -116,15 +109,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opac
 <section class="say in">
   <p>너가 요즘 취업 걱정을 많이 하는 것 같은데(이건 엽서에도 씀), 항상 말했다시피 너처럼 열심히 하고 꾸준하게 노력하는 친구는 분명히 잘 될 거야. 비록 이런 말이 큰 위로가 되지 않을 수도 있겠지만, 고등학교 때부터 옆에서 봐 온 나는 정말 그렇게 생각해.</p>
 </section>
-<figure class="shot"><img loading="lazy" src="photos/21.jpg" alt="안경을 쓰고 옆을 보는 친구"><figcaption class="in">너도 너 스스로를 믿고</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="photos/21.jpg" alt="안경을 쓰고 옆을 보는 친구"></figure>
 <section class="say in">
   <p>그러니까 너도 너 스스로를 믿고 지금처럼 하다 보면 분명 너가 원하는 곳에서 하고 싶은 일을 하는 날이 올 거야. 취업하면 오마카세 사라.</p>
 </section>
-<figure class="print r in"><img loading="lazy" src="photos/22.jpg" alt="높이 쌓인 회전초밥 접시"><figcaption>다음엔 오마카세로</figcaption></figure>
+<figure class="print r in"><img loading="lazy" src="photos/22.jpg" alt="높이 쌓인 회전초밥 접시"></figure>
 <div style="height:80px"></div>
 
 <section class="dark">
-  <h2 class="scene in">우리 둘, 그리고 그날들</h2>
   <div class="reel" tabindex="0" aria-label="옆으로 넘겨 보는 사진">
     <img loading="lazy" src="photos/01.jpg" alt="네컷사진"><img loading="lazy" src="photos/03.jpg" alt="포스터 앞의 두 사람"><img loading="lazy" src="photos/07.jpg" alt="함께 찍은 셀카"><img loading="lazy" src="photos/13.jpg" alt="캠코더 화면 속 두 사람"><img loading="lazy" src="photos/04.jpg" alt="머리띠를 하고 브이를 한 친구"><img loading="lazy" src="photos/08.jpg" alt="휴대폰 화면 속 두 사람"><img loading="lazy" src="photos/02.jpg" alt="유리에 비친 두 사람"><img loading="lazy" src="photos/15.jpg" alt="세 친구의 네컷사진"><img loading="lazy" src="photos/09.jpg" alt="강의실에서 찍은 단체 사진">
   </div>
@@ -207,7 +199,7 @@ $('cake').onclick=()=>{
   f.classList.add('out');const n=fl.filter(x=>!x.classList.contains('out')).length;
   $('halo').style.opacity=n/3;
   if(n){$('hint').textContent=n+'개 남았어';return}
-  $('hint').textContent='소원 꼭 이루어질 거야';$('wish').classList.add('done');petals();
+  $('hint').textContent='\u00a0';$('wish').classList.add('done');petals();
 };
 $('again').onclick=()=>{fl.forEach(f=>f.classList.remove('out'));$('halo').style.opacity=1;$('wish').classList.remove('done');$('hint').textContent='케이크를 톡톡 눌러 촛불을 꺼 줘'};
 function petals(){
