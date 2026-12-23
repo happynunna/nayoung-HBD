@@ -45,6 +45,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .fl.out{opacity:0;animation:none}
 @keyframes flick{from{transform:scale(1,.92) rotate(-3deg)}to{transform:scale(.93,1.08) rotate(3deg)}}
 .how{position:relative;z-index:2;min-height:88px;font-size:20px;line-height:1.4}
+#meter{width:200px;height:14px;margin:12px auto 0;padding:3px;border-radius:99px;background:rgba(0,0,0,.28)}
+#meter[hidden]{display:none}
+#level{display:block;height:100%;border-radius:99px;background:#ffd36b;transform:scaleX(0);transform-origin:0 50%;transition:transform .08s linear}
 #mic{margin-top:8px;padding:12px 22px;border-radius:99px;font-size:19px;font-weight:700;background:#d2313c;color:#fff}
 #gate.dark-off .how{visibility:hidden}
 #gate.bye{opacity:0;pointer-events:none}
@@ -146,7 +149,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 <canvas id="snow" aria-hidden="true"></canvas>
 <section id="gate" aria-label="생일 케이크"><i class="lights top-l"></i>
   <h1>나영 누나<br>케이크 불어요</h1>
-  <div class="how"><p id="hint" aria-live="polite">촛불을 후 불거나 톡톡 눌러서 꺼 줘</p><button id="mic">마이크 켜고 후 불기</button></div>
+  <div class="how"><p id="hint" aria-live="polite">촛불을 후 불거나 톡톡 눌러서 꺼 줘</p><button id="mic">마이크 켜고 후 불기</button><div id="meter" hidden><i id="level"></i></div></div>
   <div class="give"><i class="cr l"></i><button id="cake" aria-label="촛불 하나 끄기"><img src="photos/cake.webp" width="1100" height="1375" alt="생크림을 얼굴에 묻힌 채 생일 케이크를 들고 웃는 모습"><svg class="fl" style="left:48.6%;top:48.1%;animation-delay:-.1s" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0c13 16 11 34 0 35C1 34-1 15 12 0z" fill="#ff9d2e"/><path d="M12 14c7 9 6 19 0 19-6 0-7-10 0-19z" fill="#fff2a8"/></svg><svg class="fl" style="left:54.9%;top:47.6%;animation-delay:-.4s" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0c13 16 11 34 0 35C1 34-1 15 12 0z" fill="#ff9d2e"/><path d="M12 14c7 9 6 19 0 19-6 0-7-10 0-19z" fill="#fff2a8"/></svg></button><i class="cr r"></i></div>
   <div class="mail">
     <button class="env" id="env" aria-label="편지 봉투"><span>
@@ -245,7 +248,7 @@ function music(v){
 $('music').onclick=()=>music(!on);
 
 // 촛불: 누르거나 마이크에 불면 하나씩 꺼짐
-const fl=[...document.querySelectorAll('.fl')];let stream,mc,done=false;
+const fl=[...document.querySelectorAll('.fl')];let stream,mc,micSrc,done=false;
 function puff(){
   const f=fl.find(x=>!x.classList.contains('out'));if(!f)return;
   f.classList.add('out');const n=fl.filter(x=>!x.classList.contains('out')).length;
@@ -257,21 +260,30 @@ function puff(){
 $('cake').onclick=puff;
 function micOff(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(mc)mc.close();mc=null}
 $('mic').onclick=async()=>{
-  $('mic').style.display='none';
+  $('mic').style.display='none';$('hint').textContent='마이크를 켜는 중이야';
   try{
-    const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    // 사파리는 누른 순간에 만들어야 소리가 들어옴
+    const ac=mc=new(window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{});
+    const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
     if(done){s.getTracks().forEach(t=>t.stop());return}
-    stream=s;mc=new(window.AudioContext||window.webkitAudioContext)();await mc.resume();
-    const an=mc.createAnalyser();an.fftSize=1024;mc.createMediaStreamSource(s).connect(an);
-    const d=new Uint8Array(an.fftSize);let hot=0,base=0,cnt=0;
-    $('hint').textContent='이제 화면에 대고 후~ 불어 줘';
+    stream=s;ac.resume().catch(()=>{});
+    const an=ac.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;const src=micSrc=ac.createMediaStreamSource(s);src.connect(an);
+    const d=new Uint8Array(an.fftSize);let hot=0,floor=0,cnt=0,ticks=0,ok=false;
+    $('hint').textContent='이제 마이크에 대고 후~ 불어 줘';$('meter').hidden=false;
     const id=setInterval(()=>{
-      if(!stream||done)return clearInterval(id);
-      an.getByteTimeDomainData(d);let q=0;for(const v of d)q+=((v-128)/128)**2;const r=Math.sqrt(q/d.length);
-      if(cnt<8){base+=r/8;cnt++;return}
-      hot=r>Math.max(.07,Math.min(base*3,.2))?hot+1:0;if(hot>=4){hot=1;puff()}
+      if(!stream||done){clearInterval(id);$('meter').hidden=true;return}
+      if(ac.state!=='running')ac.resume().catch(()=>{});
+      an.getByteTimeDomainData(d);let m=0,q=0;for(const v of d)m+=v;m/=d.length;for(const v of d)q+=((v-m)/128)**2;const r=Math.sqrt(q/d.length);
+      ticks++;if(ticks===130&&!ok)$('hint').textContent='잘 안 들려. 더 가까이서 세게 불거나 촛불을 톡톡 눌러 줘';
+      if(r<1e-5)return;
+      // 주변 소음은 조용한 쪽으로 빨리, 시끄러운 쪽으로는 천천히 따라감
+      floor=cnt++?(r<floor?floor*.7+r*.3:floor*.99+r*.01):Math.min(r,.03);
+      const need=Math.max(.02,Math.min(.06,floor*2.4)),lv=Math.min(1,r/need);
+      $('level').style.transform=`scaleX(${lv})`;$('cake').style.setProperty('--b',lv);
+      if(cnt<5)return;
+      hot=r>need?hot+1:Math.max(0,hot-1);if(hot>=4){hot=1;ok=true;puff()}
     },60);
-  }catch(e){if(!done)$('hint').textContent='마이크를 쓸 수 없어. 촛불을 톡톡 눌러서 꺼 줘'}
+  }catch(e){micOff();if(!done)$('hint').textContent='마이크를 쓸 수 없어. 촛불을 톡톡 눌러서 꺼 줘'}
 };
 // 닫기 버튼은 눌러도 안 닫히고 도망가다가 사라짐
 let tries=0;
