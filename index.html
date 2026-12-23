@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7b6c8">
+<title>나영아, 생일 축하해</title>
+<style>
+  :root { --pink:#f7b6c8; --deep:#e0557a; --ink:#5a2a3a; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:linear-gradient(160deg,#ffe3ec 0%,#fbc7d6 50%,#f7b6c8 100%);
+    color:var(--ink); display:flex; justify-content:center; padding:24px 16px 48px; overflow-x:hidden;
+  }
+  .card { width:100%; max-width:420px; text-align:center; position:relative; z-index:1; }
+  .brand { font-size:13px; letter-spacing:2px; color:var(--deep); margin-bottom:8px; }
+  h1 { font-size:26px; margin:6px 0 4px; color:var(--deep); }
+  .sub { font-size:14px; margin:0 0 28px; opacity:.8; }
+
+  .panel {
+    background:rgba(255,255,255,.75); border-radius:24px; padding:28px 20px;
+    box-shadow:0 10px 30px rgba(224,85,122,.18); margin-bottom:22px;
+  }
+  .wish-title { font-size:15px; letter-spacing:3px; color:var(--deep); margin:0 0 6px; }
+  .hint { font-size:13px; opacity:.7; margin:0 0 14px; }
+
+  .cake { position:relative; width:220px; height:150px; margin:0 auto; }
+  .plate { position:absolute; bottom:0; left:0; right:0; height:14px; background:#fff; border-radius:50%; box-shadow:0 4px 8px rgba(0,0,0,.08); }
+  .layer1 { position:absolute; bottom:12px; left:20px; right:20px; height:60px; background:#fde2ea; border-radius:14px 14px 6px 6px; }
+  .layer2 { position:absolute; bottom:68px; left:50px; right:50px; height:48px; background:#fbcadb; border-radius:12px 12px 6px 6px; }
+  .icing { position:absolute; bottom:104px; left:50px; right:50px; height:14px; background:#fff; border-radius:0 0 10px 10px; }
+  .candles { position:absolute; bottom:116px; left:0; right:0; display:flex; justify-content:space-around; padding:0 40px; }
+  .candle { width:12px; height:36px; background:linear-gradient(#fff6b0,#ffd166); border-radius:3px; position:relative; }
+  .flame {
+    position:absolute; top:-22px; left:50%; width:12px; height:18px; margin-left:-6px;
+    background:radial-gradient(circle at 50% 70%,#fff 0%,#ffd166 40%,#ff8fab 100%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; cursor:pointer;
+    transition:opacity .35s, transform .35s; animation:flicker .6s infinite alternate;
+  }
+  .flame.out { opacity:0; transform:scale(.3) translateY(4px); animation:none; pointer-events:none; }
+  .smoke { position:absolute; top:-30px; left:50%; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:#bbb; opacity:0; }
+  .flame.out + .smoke { animation:smoke 1.4s ease-out forwards; }
+  @keyframes flicker { from{transform:scale(1) rotate(-2deg)} to{transform:scale(1.08) rotate(2deg)} }
+  @keyframes smoke { 0%{opacity:.7;transform:translateY(0)} 100%{opacity:0;transform:translateY(-30px) scale(2.5)} }
+
+  .wish-msg { min-height:24px; margin:16px 0 0; font-size:15px; color:var(--deep); font-weight:600; }
+  button {
+    font:inherit; font-size:15px; border:none; border-radius:999px; padding:12px 26px; cursor:pointer;
+    background:var(--deep); color:#fff; box-shadow:0 6px 16px rgba(224,85,122,.35); transition:transform .15s;
+  }
+  button:active { transform:scale(.96); }
+  button.ghost { background:#fff; color:var(--deep); box-shadow:none; border:2px solid var(--pink); }
+  .hidden { display:none !important; }
+
+  .section-title { font-size:20px; margin:0 0 14px; color:var(--deep); }
+  .letter { text-align:left; font-size:15px; line-height:1.85; white-space:pre-line; margin:0 0 16px; }
+  .sign { text-align:right; font-weight:700; color:var(--deep); }
+
+  .gallery { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 4px; }
+  .gallery img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:14px; background:#fff; box-shadow:0 3px 8px rgba(224,85,122,.15); }
+  .gallery img:first-child { grid-column:1 / -1; aspect-ratio:4/3; }
+
+  .closing { font-size:20px; font-weight:800; color:var(--deep); margin:24px 0 6px; }
+  .fade { animation:fadeIn .8s ease both; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+
+  footer { font-size:12px; opacity:.6; margin-top:20px; }
+  .heart { position:fixed; bottom:-40px; font-size:18px; animation:rise linear forwards; pointer-events:none; z-index:0; }
+  @keyframes rise { to { transform:translateY(-110vh); opacity:0; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">NAYOUNG.LOG</div>
+  <h1>나영아, 생일 축하해 🎂</h1>
+  <p class="sub">촛불을 눌러 불을 꺼 보세요</p>
+
+  <section class="panel" id="wishPanel">
+    <p class="wish-title">MAKE A WISH</p>
+    <p class="hint">촛불을 탭하면 꺼져요</p>
+    <div class="cake">
+      <div class="candles">
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+      </div>
+      <div class="icing"></div>
+      <div class="layer2"></div>
+      <div class="layer1"></div>
+      <div class="plate"></div>
+    </div>
+    <p class="wish-msg" id="wishMsg"></p>
+    <div class="hidden" id="afterWish" style="margin-top:14px">
+      <button id="letterBtn">편지 열어보기 💌</button>
+    </div>
+    <div class="hidden" id="relightWrap" style="margin-top:10px">
+      <button class="ghost" id="relightBtn">촛불 다시 켜기</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="letterPanel">
+    <h2 class="section-title">편지가 도착했어요 💌</h2>
+    <div class="letter" id="letterText"></div>
+    <div class="sign">- 나현 올림</div>
+  </section>
+
+  <section class="panel hidden" id="videoPanel">
+    <h2 class="section-title">영상 🎬</h2>
+    <video src="video/nayeong.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:16px;background:#000"></video>
+  </section>
+
+  <section class="panel hidden" id="galleryPanel">
+    <h2 class="section-title">우리의 추억 📸</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <p class="closing hidden" id="closing">나영이의 모든 날이 오늘만큼 반짝이기를 💖</p>
+
+  <footer>nahyun · Happy Birthday</footer>
+</main>
+
+<script>
+  // 편지 내용: 여기를 자유롭게 고치세요 (줄바꿈 그대로 표시됩니다)
+  const LETTER = `나영아, 생일 축하해~
+
+돌이켜 보면 내 10대 후반과 20대 초반은 너와 함께한 기억이 대부분이더구나. 같이 고등학교를 다니고, 재수를 하고, 대학교에 가고, 어느덧 우리 둘 다 4학년이 되어 졸업을 앞두고 있구나... 이화여고 다닐 때 학교 끝나고 같이 서대문역까지 걸어가던 게 엊그제 같은데 말이야.
+
+너 덕분에 나는 항상 동기부여도 많이 받고, 힘든 일들도 잘 극복할 수 있었던 것 같아. 앞으로 대학을 졸업하고, 취업을 하고, 사회생활을 하고, 각자의 가정을 이루는 날도 올 텐데 그때마다 힘든 일이 있으면 함께 극복하고 성장해 나가자~
+
+너가 요즘 취업 걱정을 많이 하는 것 같은데(이건 엽서에도 씀), 항상 말했다시피 너처럼 열심히 하고 꾸준하게 노력하는 친구는 분명히 잘 될 거야. 비록 이런 말이 큰 위로가 되지 않을 수도 있겠지만, 고등학교 때부터 옆에서 봐 온 나는 정말 그렇게 생각해. 그러니까 너도 너 스스로를 믿고 지금처럼 하다 보면 분명 너가 원하는 곳에서 하고 싶은 일을 하는 날이 올 거야. 취업하면 오마카세 사라.
+
+재수할 때나 지금이나 힘든 시기를 함께 보내고 있지만, 이 시기가 지나고 나면 너의 앞날에는 부디 좋은 일과 행복한 순간들만 가득했으면 좋겠다.
+
+생일 축하했고, 남은 연말만큼은 걱정 없이 행복하게 지내자~`;
+
+  // 사진 목록 (photos/ 폴더의 파일 순서대로)
+  const PHOTOS = Array.from({ length: 23 }, (_, i) => `photos/${String(i + 1).padStart(2, '0')}.jpg`);
+
+  const flames = [...document.querySelectorAll('.flame')];
+  const wishMsg = document.getElementById('wishMsg');
+  const afterWish = document.getElementById('afterWish');
+  const relightWrap = document.getElementById('relightWrap');
+
+  function allOut() { return flames.every(f => f.classList.contains('out')); }
+
+  flames.forEach(f => f.addEventListener('click', () => {
+    if (f.classList.contains('out')) return;
+    f.classList.add('out');
+    if (allOut()) {
+      wishMsg.textContent = '소원을 빌었어요! 이루어질 거예요 ✨';
+      afterWish.classList.remove('hidden');
+      relightWrap.classList.remove('hidden');
+      burst();
+    } else {
+      wishMsg.textContent = '하나 꺼졌어요… 나머지도 불어 볼까요?';
+    }
+  }));
+
+  document.getElementById('relightBtn').addEventListener('click', () => {
+    flames.forEach(f => f.classList.remove('out'));
+    wishMsg.textContent = '';
+    afterWish.classList.add('hidden');
+    relightWrap.classList.add('hidden');
+  });
+
+  document.getElementById('letterBtn').addEventListener('click', () => {
+    document.getElementById('letterText').textContent = LETTER;
+    const gallery = document.getElementById('gallery');
+    if (!gallery.children.length) {
+      PHOTOS.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '추억 사진';
+        img.loading = 'lazy';
+        gallery.appendChild(img);
+      });
+    }
+    ['letterPanel', 'videoPanel', 'galleryPanel', 'closing'].forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('fade');
+    });
+    document.getElementById('letterPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // 하트 떠오르기
+  function burst() {
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => {
+        const h = document.createElement('span');
+        h.className = 'heart';
+        h.textContent = ['💖','🎉','🌸','✨'][i % 4];
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.animationDuration = (3 + Math.random() * 2) + 's';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+      }, i * 120);
+    }
+  }
+</script>
+</body>
+</html>
