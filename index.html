@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#f9dfe9">
 <title>나영아, 생일 축하해</title>
 <style>
-@font-face{font-family:Scene;src:url(fonts/scene.woff2) format("woff2");font-weight:700}
 @font-face{font-family:Gaegu;src:url(fonts/gaegu.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Gaegu;src:url(fonts/gaegu-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--bg:#fffdfa;--ink:#3b3431;--soft:#857870;--line:#ece4dc;--accent:#b9532f}
@@ -38,24 +37,43 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 #gate.bye{opacity:0;pointer-events:none}
 .js.locked{overflow:hidden}.js.locked #blog,.js.locked #music{display:none}
 
-/* 편지 열기: 노을 장면 위에 자막 */
-dialog{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#1a1210;color:#fff;font-family:Scene,"Apple SD Gothic Neo",serif;text-align:center}
-dialog::backdrop{background:none}
-dialog[open]{animation:dim 1.4s ease both}
+/* 봉투가 떠오르고 게임 알림창에서 고르기 */
 @keyframes dim{from{opacity:0}}
-dialog img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:56% 30%;filter:sepia(.25) saturate(.85) brightness(.72);animation:push 14s ease-out both}
-@keyframes push{from{transform:scale(1.14)}}
-@media(max-aspect-ratio:3/4){dialog img{inset:9vh 0 auto;height:auto;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}}
-dialog::before,dialog::after{content:"";position:absolute;z-index:2;left:0;right:0;height:9vh;background:#000;animation:bar 1.2s .5s cubic-bezier(.3,.7,.2,1) both}
-dialog::before{top:0}dialog::after{bottom:0}
-@keyframes bar{from{height:0}}
-.cap{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:120px 24px calc(9vh + 44px);background:linear-gradient(transparent,rgba(20,10,6,.78) 55%)}
-.cap p{font-size:clamp(23px,6.4vw,34px);font-weight:700;letter-spacing:-.035em;text-shadow:0 1px 14px rgba(0,0,0,.55)}
-.cap p i{font-style:normal;animation:dim .5s calc(1.5s + var(--i)*.09s) both}
-.cap div{display:flex;justify-content:center;gap:12px;margin-top:34px;animation:dim 1s 3.1s both}
-.cap button{width:132px;padding:14px;border:1px solid rgba(255,255,255,.6);border-radius:99px;font-size:17px;background:rgba(20,10,6,.28);transition:background .25s,color .25s}
-.cap button:hover,.cap button:active{background:#fff;color:#2b1d18}
-.cap button:focus-visible{outline-color:#ffd9a8}
+#gate h1,.how{transition:opacity .4s}
+#gate.mailed h1,#gate.mailed .how{opacity:0;visibility:hidden}
+#gate.mailed .give{animation:none;transform:translateY(120%);transition:transform .9s cubic-bezier(.6,-.3,.7,.6)}
+#gate .mail{--ink:#5e3044;position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:20px;color:var(--ink)}
+#gate.mailed .mail{display:flex}
+.env{position:relative;width:min(310px,74vw,44vh);aspect-ratio:3/2;padding:0;animation:rise 1.1s .5s cubic-bezier(.2,1.45,.4,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(75vh) rotate(-14deg)}}
+.env span{position:absolute;inset:0;animation:shk 2.4s 1.8s ease-in-out infinite}
+@keyframes shk{0%,78%,100%{transform:none}82%{transform:rotate(-4deg)}86%{transform:rotate(4deg)}90%{transform:rotate(-3deg)}95%{transform:rotate(2deg)}}
+.env b{position:absolute;display:block}
+.e1{inset:0;background:#ffa9c2;border:3px solid var(--ink);border-radius:14px}
+.e2{inset:8% 7%;background:#fffaf0;border:2.5px solid var(--ink);border-radius:10px;transition:transform .7s .4s cubic-bezier(.3,1.5,.5,1)}
+.e2::after{content:"";position:absolute;inset:16% 12% auto;height:42%;background:repeating-linear-gradient(#f0b9ca 0 2.5px,transparent 2.5px 15px)}
+.env svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.e3{z-index:3}
+.e4{z-index:4;transform-origin:50% 1.5%;transition:transform .6s ease,z-index 0s .3s}
+.e5{z-index:5;transition:opacity .25s}
+.env.open span{animation:none}
+.env.open .e4{transform:scaleY(-1);z-index:1}
+.env.open .e5{opacity:0}
+.env.open .e2{transform:translateY(-58%)}
+.win{width:min(330px,86vw);background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;animation:pop .45s 1.75s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
+.win.gone{animation:none;opacity:0;transform:scale(.7);transition:.2s;pointer-events:none}
+.win.no{animation:no .35s}
+@keyframes no{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:7px 10px 7px 14px;background:#ffb6c8;border-bottom:3px solid var(--ink);font-size:18px;font-weight:700}
+#nope{width:28px;height:28px;padding:0;border:2.5px solid var(--ink);border-radius:7px;background:#fff;transition:transform .2s}
+#nope svg{display:block;width:12px;margin:auto;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.win p{padding:24px 14px 12px;font-size:25px;font-weight:700}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 18px 24px}
+.pick button{padding:10px 0;border:2.5px solid var(--ink);border-radius:12px;background:#ffe7a8;box-shadow:0 5px 0 var(--ink);font-size:23px;font-weight:700}
+.pick button+button{background:#ffc9d7}
+.pick button:hover{filter:brightness(1.04)}
+.pick button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
 
 /* 블로그 글 */
 .top{display:flex;align-items:center;height:60px;max-width:720px;margin:0 auto;padding:0 22px;font-size:19px;font-weight:700;letter-spacing:.02em}
@@ -76,9 +94,6 @@ dialog::before{top:0}dialog::after{bottom:0}
 .two{grid-template-columns:1fr 1fr;gap:8px}
 .two img{height:100%;aspect-ratio:3/4;object-fit:cover}
 .film{margin:0 16px;overflow:hidden;border-radius:3px}
-.reel{display:flex;gap:12px;overflow-x:auto;padding:8px 24px;scrollbar-width:none}
-.reel::-webkit-scrollbar{display:none}
-.reel img{flex:none;width:auto;height:min(112vw,66vh);border-radius:3px}
 .bye-now{margin-top:90px;padding-top:72px;overflow:hidden;text-align:center;background:#f9dfe9}
 .bye-now h2{font-size:clamp(40px,12vw,64px);line-height:1.02;letter-spacing:-.03em;color:#d2417b;transform:rotate(-2deg)}
 .hold{position:relative;width:min(108vw,560px);margin:-10px 0 -14px 50%;translate:-50% 0}
@@ -89,8 +104,6 @@ dialog::before{top:0}dialog::after{bottom:0}
 .motion .film{clip-path:inset(var(--c,0) var(--c,0) round 10px)}
 .motion .ph{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .motion .ph.on{opacity:1;transform:none}
-.motion .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
-.motion .reel{overflow:visible;will-change:transform}
 #music{position:fixed;z-index:10;right:max(16px,calc(50vw - 340px));top:calc(10px + env(safe-area-inset-top));padding:10px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(255,253,250,.92);font-size:17px}
 .petal{position:fixed;z-index:15;top:-20px;width:11px;height:15px;border-radius:80% 10% 80% 10%;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--x),108vh) rotate(620deg)}}
@@ -104,13 +117,20 @@ dialog::before{top:0}dialog::after{bottom:0}
   <h1>나영 누나<br>케이크 불어요</h1>
   <div class="how"><p id="hint" aria-live="polite">촛불을 후 불거나 톡톡 눌러서 꺼 줘</p><button id="mic">마이크 켜고 후 불기</button></div>
   <div class="give"><i class="cr l"></i><button id="cake" aria-label="촛불 하나 끄기"><img src="photos/cake.webp" width="1100" height="1375" alt="생크림을 얼굴에 묻힌 채 생일 케이크를 들고 웃는 모습"><svg class="fl" style="left:48.6%;top:48.1%;animation-delay:-.1s" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0c13 16 11 34 0 35C1 34-1 15 12 0z" fill="#ff9d2e"/><path d="M12 14c7 9 6 19 0 19-6 0-7-10 0-19z" fill="#fff2a8"/></svg><svg class="fl" style="left:54.9%;top:47.6%;animation-delay:-.4s" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0c13 16 11 34 0 35C1 34-1 15 12 0z" fill="#ff9d2e"/><path d="M12 14c7 9 6 19 0 19-6 0-7-10 0-19z" fill="#fff2a8"/></svg></button><i class="cr r"></i></div>
+  <div class="mail">
+    <button class="env" id="env" aria-label="편지 봉투"><span>
+      <b class="e1"></b><b class="e2"></b>
+      <svg class="e3" viewBox="0 0 300 200" aria-hidden="true"><path d="M1.500 14v172a13 13 0 0 0 13 12.500h271a13 13 0 0 0 13-12.500V14L150 116z" fill="#ffd0dd" stroke="#5e3044" stroke-width="3" stroke-linejoin="round"/><path d="M6 194L122 97M294 194L178 97" stroke="#5e3044" stroke-width="3" fill="none"/></svg>
+      <svg class="e4" viewBox="0 0 300 200" aria-hidden="true"><path d="M4 8Q8 1.500 15 1.500h270q7 0 11 6.500L162 118q-12 10-24 0z" fill="#ff9dba" stroke="#5e3044" stroke-width="3" stroke-linejoin="round"/></svg>
+      <svg class="e5" viewBox="0 0 300 200" aria-hidden="true"><path d="M150 132c-19-13-25-22-25-31a13 13 0 0 1 25-5 13 13 0 0 1 25 5c0 9-6 18-25 31z" fill="#e8436f" stroke="#5e3044" stroke-width="3" stroke-linejoin="round"/></svg>
+    </span></button>
+    <div class="win" id="ask" role="dialog" aria-labelledby="q">
+      <div class="bar"><span>편지가 도착했어요</span><button id="nope" aria-label="닫기"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button></div>
+      <p id="q">편지를 열어보시겠습니까?</p>
+      <div class="pick"><button class="open">yes</button><button class="open">네</button></div>
+    </div>
+  </div>
 </section>
-
-<dialog id="ask" aria-label="편지를 열어보시겠습니까?">
-  <img src="photos/05.jpg" width="1170" height="1532" alt="">
-  <div class="cap"><p aria-label="편지를 열어보시겠습니까?"><i style="--i:0">편</i><i style="--i:1">지</i><i style="--i:2">를</i> <i style="--i:4">열</i><i style="--i:5">어</i><i style="--i:6">보</i><i style="--i:7">시</i><i style="--i:8">겠</i><i style="--i:9">습</i><i style="--i:10">니</i><i style="--i:11">까</i><i style="--i:12">?</i></p>
-  <div><button class="open">yes</button><button class="open">네</button></div></div>
-</dialog>
 
 <button id="music" aria-pressed="false">노래 켜기</button>
 <div id="blog">
@@ -155,14 +175,18 @@ dialog::before{top:0}dialog::after{bottom:0}
 
 <div class="film"><video src="video/nayeong.mp4" poster="video/poster.jpg" width="1280" height="720" muted loop playsinline preload="auto" aria-label="찜질방에서 운동하는 두 사람"></video></div>
 
-<div class="ph"><img src="photos/20.jpg" width="1169" height="640" alt="찜질방 옷을 맞춰 입은 두 사람" loading="lazy"><img src="photos/19.jpg" width="1170" height="911" alt="찜질방에서 엄지를 든 두 사람" loading="lazy"></div>
-
-<div class="ph"><img src="photos/21.jpg" width="1169" height="630" alt="안경을 쓰고 옆을 보는 친구" loading="lazy"></div>
+<div class="ph"><img src="photos/20.jpg" width="1169" height="640" alt="찜질방 옷을 맞춰 입은 두 사람" loading="lazy"></div>
+<div class="ph"><img src="photos/19.jpg" width="1170" height="911" alt="찜질방에서 엄지를 든 두 사람" loading="lazy"></div>
 
 <div class="ph"><img src="photos/22.jpg" width="1169" height="1510" alt="높이 쌓인 회전초밥 접시" loading="lazy"></div>
-</article>
-<section id="reelbox"><div class="pin"><div class="reel" tabindex="0" aria-label="옆으로 넘어가는 사진"><img src="photos/01.jpg" width="1170" height="1530" alt="네컷사진"><img src="photos/03.jpg" width="1169" height="1537" alt="포스터 앞의 두 사람"><img src="photos/07.jpg" width="1169" height="1527" alt="함께 찍은 셀카"><img src="photos/13.jpg" width="1169" height="1701" alt="캠코더 화면 속 두 사람"><img src="photos/04.jpg" width="1170" height="1539" alt="머리띠를 하고 브이를 한 친구"><img src="photos/08.jpg" width="1170" height="1544" alt="휴대폰 화면 속 두 사람"><img src="photos/02.jpg" width="1170" height="1516" alt="유리에 비친 두 사람"><img src="photos/15.jpg" width="1170" height="1721" alt="세 친구의 네컷사진"></div></div></section>
-<article class="post">
+<div class="ph"><img src="photos/01.jpg" width="1170" height="1530" alt="네컷사진" loading="lazy"></div>
+<div class="ph"><img src="photos/03.jpg" width="1169" height="1537" alt="포스터 앞의 두 사람" loading="lazy"></div>
+<div class="ph"><img src="photos/07.jpg" width="1169" height="1527" alt="함께 찍은 셀카" loading="lazy"></div>
+<div class="ph"><img src="photos/13.jpg" width="1169" height="1701" alt="캠코더 화면 속 두 사람" loading="lazy"></div>
+<div class="ph"><img src="photos/04.jpg" width="1170" height="1539" alt="머리띠를 하고 브이를 한 친구" loading="lazy"></div>
+<div class="ph"><img src="photos/08.jpg" width="1170" height="1544" alt="휴대폰 화면 속 두 사람" loading="lazy"></div>
+<div class="ph"><img src="photos/02.jpg" width="1170" height="1516" alt="유리에 비친 두 사람" loading="lazy"></div>
+<div class="ph"><img src="photos/15.jpg" width="1170" height="1721" alt="세 친구의 네컷사진" loading="lazy"></div>
 <div class="ph"><img src="photos/06.jpg" width="1170" height="2042" alt="빌딩을 배경으로 찍은 세 장의 셀카" loading="lazy"></div>
 </article>
 <section class="bye-now">
@@ -214,7 +238,7 @@ function puff(){
   $('gate').style.setProperty('--lit',n/fl.length);
   if(n||done)return;
   done=true;micOff();$('gate').classList.add('dark-off');petals();
-  setTimeout(()=>$('ask').showModal?($('ask').showModal(),document.activeElement.blur()):$('ask').setAttribute('open',''),calm?0:1700);
+  setTimeout(()=>$('gate').classList.add('mailed'),calm?0:900);
 }
 $('cake').onclick=puff;
 function micOff(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(mc)mc.close();mc=null}
@@ -235,12 +259,24 @@ $('mic').onclick=async()=>{
     },60);
   }catch(e){if(!done)$('hint').textContent='마이크를 쓸 수 없어. 촛불을 톡톡 눌러서 꺼 줘'}
 };
-$('ask').addEventListener('cancel',e=>e.preventDefault());
-document.querySelectorAll('.open').forEach(b=>b.onclick=()=>{
-  const a=$('ask');a.close?a.close():a.removeAttribute('open');
-  root.classList.remove('locked');scrollTo(0,0);music(true);start();
-  $('gate').classList.add('bye');$('title').focus({preventScroll:true});setTimeout(()=>$('gate').remove(),1100);
-});
+// 닫기 버튼은 눌러도 안 닫히고 도망가다가 사라짐
+let tries=0;
+$('nope').onclick=()=>{
+  const w=$('ask'),x=$('nope');w.classList.remove('no');w.style.animationDelay='0s';void w.offsetWidth;w.classList.add('no');
+  if(++tries>2)x.style.visibility='hidden';else x.style.transform=`translateX(${tries%2?-110:-45}px)`;
+};
+let opened=false;
+function openLetter(){
+  if(opened)return;opened=true;
+  $('ask').classList.add('gone');music(true);$('env').classList.add('open');petals();
+  if(navigator.vibrate)navigator.vibrate(30);
+  setTimeout(()=>{
+    root.classList.remove('locked');scrollTo(0,0);start();
+    $('gate').classList.add('bye');$('title').focus({preventScroll:true});setTimeout(()=>$('gate').remove(),1100);
+  },calm?0:1500);
+}
+document.querySelectorAll('.open').forEach(b=>b.onclick=openLetter);
+$('env').onclick=openLetter;
 $('last').onclick=()=>petals();
 
 // 블로그 스크롤 연출
@@ -254,7 +290,7 @@ function start(){
     const w=p.textContent.split(' ');p.textContent='';
     return [p,w.map((x,i)=>{const e=document.createElement('i');e.textContent=x;if(i)p.append(' ');p.append(e);return e})];
   });
-  const film=document.querySelector('.film'),box=$('reelbox'),reel=document.querySelector('.reel');let dist=0,wait=false;
+  const film=document.querySelector('.film');let wait=false;
   function draw(){
     wait=false;const H=innerHeight;
     says.forEach(([p,w])=>{const b=p.getBoundingClientRect();if(b.top>H*1.2||b.bottom<-H)return;
@@ -262,11 +298,10 @@ function start(){
       w.forEach((e,i)=>e.style.setProperty('--o',lim((k-i)/6,.15,1)))});
     const v=film.getBoundingClientRect(),k=lim((H-v.top)/(H*.62));
     film.style.setProperty('--c',(1-k)*16+'%');film.style.setProperty('--s',1.35-k*.35);
-    const t=lim(-box.getBoundingClientRect().top/Math.max(1,box.offsetHeight-H));reel.style.transform=`translateX(${-t*dist}px)`;
   }
-  const size=()=>{dist=Math.max(0,reel.scrollWidth-reel.parentNode.clientWidth);box.style.height=innerHeight+dist*.75+'px';draw()};
+  
   addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(draw)}},{passive:true});
-  addEventListener('resize',size);addEventListener('load',size);size();
+  addEventListener('resize',draw);draw();
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.ph').forEach(e=>io.observe(e));
   new IntersectionObserver((e,o)=>{if(e[e.length-1].isIntersecting){document.querySelector('.hold').classList.add('on');petals();o.disconnect()}},{rootMargin:'0px 0px -45% 0px'}).observe(document.querySelector('.bye-now'));
